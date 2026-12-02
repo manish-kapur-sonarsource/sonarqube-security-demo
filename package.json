@@ -1,0 +1,28 @@
+{
+  "name": "sonarqube-security-demo",
+  "version": "1.0.0",
+  "description": "Intentionally vulnerable crypto-themed demo for SonarQube Cloud sales enablement",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "cyclonedx": "npx --yes @cyclonedx/cyclonedx-npm --output-file cyclonedx.json --output-reproducible",
+    "sonar": "npx --yes @sonar/scan"
+  },
+  "keywords": ["sonarqube", "security", "demo", "sast", "sca"],
+  "author": "Manish Kapur",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "lodash": "4.17.15",
+    "sqlite3": "^5.1.7",
+    "xml2js": "0.4.19",
+    "serialize-javascript": "1.4.0"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "^1.19.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

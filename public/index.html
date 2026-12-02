@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crypto Vault — SonarQube Demo</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #0f172a; background: #f8fafc; }
+    main { max-width: 720px; margin: 2rem auto; padding: 1.5rem; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px #0002; }
+    h1 { font-size: 1.5rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input, textarea { width: 100%; padding: 0.5rem; margin-top: 0.25rem; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; cursor: pointer; }
+    pre { background: #f1f5f9; padding: 0.75rem; overflow: auto; font-size: 0.85rem; }
+    .warn { color: #b45309; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Crypto Vault (SonarQube security demo)</h1>
+    <p class="warn">Intentionally vulnerable sample app — do not deploy publicly.</p>
+
+    <section>
+      <label>Plaintext</label>
+      <input id="text" type="text" value="demo-secret" />
+      <label>Key</label>
+      <input id="key" type="text" value="demo-key-16b" />
+      <button id="enc">Encrypt (AES-ECB)</button>
+      <button id="hash">MD5 hash</button>
+      <pre id="out"></pre>
+    </section>
+
+    <section>
+      <label>SQL lookup label</label>
+      <input id="label" type="text" value="welcome" />
+      <button id="lookup">Lookup (SQLi demo)</button>
+      <pre id="lookup-out"></pre>
+    </section>
+  </main>
+  <script>
+    const out = document.getElementById('out');
+    const lookupOut = document.getElementById('lookup-out');
+    document.getElementById('enc').onclick = async () => {
+      const r = await fetch('/api/crypto/encrypt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: document.getElementById('text').value, key: document.getElementById('key').value }),
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    };
+    document.getElementById('hash').onclick = async () => {
+      const r = await fetch('/api/crypto/hash', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: document.getElementById('text').value }),
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    };
+    document.getElementById('lookup').onclick = async () => {
+      const label = encodeURIComponent(document.getElementById('label').value);
+      const r = await fetch(`/api/vuln/lookup?label=${label}`);
+      lookupOut.textContent = JSON.stringify(await r.json(), null, 2);
+    };
+  </script>
+</body>
+</html>
