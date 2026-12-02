@@ -21,7 +21,9 @@ npm start
 | **Dependency CVEs (SCA)** | Pinned vulnerable versions in `package.json` + committed `package-lock.json` | [Analyzing projects for dependencies (SCA)](https://docs.sonarsource.com/sonarqube-cloud/advanced-security/analyzing-projects-for-dependencies-sca) |
 | **Reachable CVEs** | **JavaScript:** SCA lists CVEs from lockfiles; **reachability for npm is not supported** (supported for Java/Kotlin, Python, C#/VB.NET). Dependencies are still **imported on live routes** so SCA and deeper SAST apply to real code paths. | Same SCA doc — reachability column for JavaScript |
 | **Secrets** | High-entropy fake keys in `config/credentials.js` (not in this README — `.md` is excluded by default) | [Secrets](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/languages/secrets) |
-| **CBOM / SBOM** | `npm run cyclonedx` → `cyclonedx.json`; optional `sonar.sca.sbomImportPaths` in `sonar-project.properties` | SCA doc — CycloneDX import (`sonar.sca.sbomImportPaths`) |
+| **SBOM (npm)** | `npm run cyclonedx` → `cyclonedx.json`; Sonar SCA from `package-lock.json`; optional `sonar.sca.sbomImportPaths` | [SCA](https://docs.sonarsource.com/sonarqube-cloud/advanced-security/analyzing-projects-for-dependencies-sca), [Viewing dependencies / SBOM export](https://docs.sonarsource.com/sonarqube-cloud/advanced-security/viewing-dependencies) |
+| **CBOM** | Weak crypto rules (MD5, ECB) in app code; **automated CBOM inventory in SonarQube Cloud is early access** and planned languages are **Java, Kotlin, C#, Python, PHP** — **not JavaScript/npm yet** | [What is a CBOM?](https://www.sonarsource.com/resources/library/what-is-a-cbom/) |
+| **Hunter Agent** | Logic flaws (e.g. broken access control / IDOR) on vault APIs — see open PR `feat/vault-entries` | [Hunter Agent](https://docs.sonarsource.com/agent-centric-development-cycle/in-your-long-living-branches-the-code-maintenance-loop/hunter-agent) |
 
 ## Scan with SonarCloud
 
@@ -54,6 +56,12 @@ Enable **Advanced Security** on a Team+ plan for full SCA/CVE and SBOM import.
 | lodash CVE (prototype pollution) | `package.json` + `src/routes/vulnerable.js` `/merge-config` | SCA / dependency risk |
 | xml2js CVE | `package.json` + `/parse-xml` | SCA |
 | serialize-javascript CVE | `package.json` + `/serialize-state` | SCA |
+| Vault IDOR (Hunter) | `src/routes/vault.js` `GET /:entryId` | Hunter Agent — CWE-639 / broken access control |
+
+## CBOM vs SBOM for this Node project
+
+- **SBOM:** Supported for JavaScript via npm manifests and lockfiles, CycloneDX export (`npm run cyclonedx`), and SonarQube Advanced Security dependency analysis.
+- **CBOM:** Inventories *cryptographic* assets (algorithms, keys, certificates). Sonar’s **CBOM generation** is separate from SBOM and is **not generally available for JavaScript** in early access; use SAST weak-crypto findings plus `npm run cyclonedx` for supply-chain visibility until JS CBOM is supported.
 
 ## Pinned vulnerable dependencies (SCA)
 
