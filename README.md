@@ -35,7 +35,7 @@ npm start
    npx @sonar/scan
    ```
 
-4. Or use `.github/workflows/sonarcloud.yml` and add `SONAR_TOKEN` as a GitHub secret.
+4. Or copy `docs/templates/sonarcloud-github-action.yml` to `.github/workflows/sonarcloud.yml` and add `SONAR_TOKEN` as a GitHub secret.
 
 Enable **Advanced Security** on a Team+ plan for full SCA/CVE and SBOM import.
 
