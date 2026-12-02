@@ -50,9 +50,9 @@ Enable **Advanced Security** on a Team+ plan for full SCA/CVE and SBOM import.
 | Reflected XSS / HTML | `src/routes/vulnerable.js` `/preview` | XSS (taint) |
 | Path traversal | `src/routes/vulnerable.js` `/file` | Path traversal (taint) |
 | OS command injection | `src/routes/vulnerable.js` `/ping` | Command injection (taint) |
-| Weak hash MD5 | `config/crypto-weak.js` | Weak cryptography |
-| AES-ECB | `config/crypto-weak.js` | Weak cryptography |
-| Hardcoded AWS / API keys / Sonar token | `config/credentials.js` | Secret detection |
+| Weak hash MD5 / SHA-1 | `config/crypto-weak.js` | Weak cryptography |
+| AES-ECB / DES-CBC / static IV / RC4 | `config/crypto-weak.js`, `/api/crypto/*` | Weak cryptography |
+| Hardcoded secrets | `config/credentials.js`, `config/runtime-secrets.json` | Secret detection |
 | lodash CVE (prototype pollution) | `package.json` + `src/routes/vulnerable.js` `/merge-config` | SCA / dependency risk |
 | xml2js CVE | `package.json` + `/parse-xml` | SCA |
 | serialize-javascript CVE | `package.json` + `/serialize-state` | SCA |
